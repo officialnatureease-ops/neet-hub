@@ -1,0 +1,9 @@
+{
+  "name": "neet-hub",
+  "private": true,
+  "version": "2.0.0",
+  "description": "NEET Hub — link directory, NTA news, adaptive quiz, and AI chatbot for NEET aspirants.",
+  "engines": {
+    "node": ">=18"
+  }
+}

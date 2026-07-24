@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEET Hub — Your NEET Prep, All in One Place</title>
+<meta name="description" content="A curated directory of official NEET batch pages, the latest NTA news, an adaptive practice quiz, and quick AI guidance for aspirants.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     DESIGN TOKENS
+     Subject: NEET is a paper-exam culture — blackboards, chalk,
+     hall tickets / admit cards, OMR bubble sheets, marker pens.
+     That vernacular drives the palette + type below.
+     ============================================================ */
+  :root{
+    --board: #17251d;          /* deep blackboard green-black */
+    --board-2: #1f3025;        /* slightly lighter board panel */
+    --board-3: #28392d;        /* lightest board tint, borders on dark */
+    --chalk: #f3efe2;          /* chalk / paper white */
+    --chalk-dim: #cfc9b8;      /* dimmed chalk, secondary text on dark */
+    --paper: #faf7ef;          /* light section background */
+    --paper-2: #f1ecdd;        /* card background on light */
+    --ink: #223227;            /* body text on light */
+    --ink-soft: #4c5c50;       /* secondary text on light */
+    --amber: #e2a23b;          /* marker/highlighter accent */
+    --amber-deep: #c5851f;
+    --coral: #d9553e;          /* alert / incorrect accent */
+    --success: #4C9A6A;        /* correct-answer accent */
+    --line: #d8cfb8;           /* hairline on light */
+    --radius: 14px;
+    --shadow-soft: 0 20px 40px -20px rgba(23,37,29,0.35);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color: inherit; }
+  h1,h2,h3{ font-family: var(--font-display); margin:0; letter-spacing: -0.01em; }
+  .mono{ font-family: var(--font-mono); }
+  .wrap{ max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  section{ padding: 88px 0; }
+  @media (max-width: 640px){ section{ padding: 56px 0; } }
+
+  :focus-visible{ outline: 3px solid var(--amber); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  .chalk-texture{
+    background-image:
+      radial-gradient(rgba(243,239,226,0.05) 1px, transparent 1px),
+      radial-gradient(rgba(243,239,226,0.04) 1px, transparent 1px);
+    background-size: 26px 26px, 17px 17px;
+    background-position: 0 0, 9px 12px;
+  }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family: var(--font-display); font-weight:600; font-size:0.95rem;
+    padding: 13px 22px; border-radius: 999px; text-decoration:none; cursor:pointer;
+    border: none; transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+  }
+  .btn-primary{ background: var(--amber); color: var(--board); }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(226,162,59,0.55); }
+  .btn-primary:disabled{ opacity:0.4; cursor:not-allowed; transform:none; box-shadow:none; }
+  .btn-ghost{ background: transparent; color: var(--chalk); border: 1px solid var(--board-3); }
+  .btn-ghost:hover{ border-color: var(--amber); color: var(--amber); }
+
+  /* ============================== NAVBAR ============================== */
+  header.site{
+    position: sticky; top:0; z-index: 40;
+    background: var(--board);
+    color: var(--chalk);
+    border-bottom: 1px solid var(--board-3);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 24px; max-width: 1140px; margin: 0 auto;
+  }
+  .logo{
+    font-family: var(--font-display); font-weight:700; font-size: 1.3rem;
+    color: var(--chalk); text-decoration:none; position:relative; display:inline-block;
+  }
+  .logo svg{ position:absolute; left:0; bottom:-6px; width:100%; height:8px; }
+  .nav-links{ display:flex; gap: 24px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    text-decoration:none; color: var(--chalk-dim); font-size:0.92rem; font-weight:500;
+    transition: color .2s ease; white-space:nowrap;
+  }
+  .nav-links a:hover{ color: var(--amber); }
+  .nav-toggle{ display:none; background:none; border:none; color:var(--chalk); font-size:1.5rem; cursor:pointer; }
+  @media (max-width: 860px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0; background: var(--board);
+      flex-direction:column; gap:0; max-height:0; overflow:hidden; transition: max-height .3s ease;
+      border-bottom: 1px solid var(--board-3);
+    }
+    .nav-links.open{ max-height: 320px; }
+    .nav-links li{ padding: 14px 24px; border-top: 1px solid var(--board-3); }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ============================== HERO ============================== */
+  .hero{ background: var(--board); color: var(--chalk); padding: 72px 0 96px; position: relative; overflow: hidden; }
+  .hero-grid{ display:grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items:center; }
+  @media (max-width: 860px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+  .eyebrow{ font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin-bottom: 18px; display:block; }
+  .hero h1{ font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.08; margin-bottom: 20px; }
+  .hero h1 .underline-wrap{ position:relative; display:inline-block; }
+  .hero h1 .underline-wrap svg{ position:absolute; left:0; bottom:-10px; width:100%; height:14px; }
+  .hero p.sub{ font-size: 1.08rem; color: var(--chalk-dim); max-width: 46ch; margin-bottom: 22px; }
+  .disclaimer{ font-size: 0.85rem; color: var(--chalk-dim); border-left: 3px solid var(--amber); padding-left: 12px; max-width: 46ch; }
+  .hero-ctas{ margin-top: 30px; display:flex; gap:14px; flex-wrap:wrap; }
+
+  .hall-ticket{ background: var(--paper); color: var(--ink); border-radius: 10px; position: relative; box-shadow: var(--shadow-soft); overflow: hidden; }
+  .hall-ticket .stub-top{ padding: 18px 22px 14px; display:flex; justify-content:space-between; align-items:center; background: var(--paper-2); border-bottom: 1px dashed var(--line); }
+  .stub-top .label{ font-family: var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color: var(--ink-soft); }
+  .stub-top .value{ font-family: var(--font-mono); font-weight:600; font-size:0.85rem; }
+  .hall-ticket .stub-body{ padding: 22px; }
+  .stub-body .title{ font-family: var(--font-display); font-weight:700; font-size:1.05rem; margin-bottom: 4px; }
+  .stub-body .note{ font-size:0.82rem; color: var(--ink-soft); margin-bottom: 18px; }
+  .countdown{ display:flex; gap: 10px; }
+  .countdown .cell{ flex:1; background: var(--board); color: var(--chalk); border-radius: 8px; padding: 10px 4px; text-align:center; }
+  .countdown .num{ font-family: var(--font-mono); font-weight:600; font-size:1.35rem; display:block; }
+  .countdown .unit{ font-size:0.62rem; text-transform:uppercase; letter-spacing:0.06em; color: var(--chalk-dim); }
+  .perforation{ position:absolute; left:0; right:0; top: 62px; height:0; border-top: 2px dotted rgba(34,50,39,0.18); }
+  .hall-ticket::before, .hall-ticket::after{ content:''; position:absolute; width:16px; height:16px; background: var(--board); border-radius:50%; top: 55px; }
+  .hall-ticket::before{ left:-8px; }
+  .hall-ticket::after{ right:-8px; }
+
+  /* ============================== ABOUT STRIP ============================== */
+  .about-strip{ background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 40px 0; }
+  .about-strip .wrap{ display:flex; gap: 28px; align-items:flex-start; flex-wrap:wrap; }
+  .about-strip h3{ font-size:1.1rem; margin-bottom:6px; min-width: 200px; }
+  .about-strip p{ margin:0; color: var(--ink-soft); font-size:0.95rem; max-width: 62ch; }
+
+  /* ============================== SECTION HEADERS ============================== */
+  .section-head{ margin-bottom: 40px; max-width: 60ch; }
+  .section-head .eyebrow{ color: var(--amber-deep); }
+  .section-head h2{ font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 10px; }
+  .section-head p{ color: var(--ink-soft); }
+
+  /* ============================== PLATFORM CARDS ============================== */
+  .platform-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; perspective: 1200px; }
+  .card{
+    position:relative; background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px 24px 22px; transform-style: preserve-3d; transition: transform .12s ease, box-shadow .25s ease;
+    will-change: transform; overflow:hidden; display:flex; flex-direction:column;
+  }
+  .card::before{
+    content:''; position:absolute; inset:6px; border: 1px dashed rgba(34,50,39,0.14);
+    border-radius: 9px; pointer-events:none;
+  }
+  .card .swatch{
+    width: 34px; height: 34px; border-radius: 8px; margin-bottom: 18px;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--font-mono); font-weight:600; font-size: 0.85rem; color: var(--paper);
+  }
+  .card h3{ font-size: 1.15rem; margin-bottom: 6px; }
+  .card p.tagline{ font-size:0.9rem; color: var(--ink-soft); margin: 0 0 20px; min-height: 2.6em; flex:1; }
+  .card .cta-btn{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    background: var(--amber); color: var(--board); font-family: var(--font-display); font-weight:600; font-size:0.85rem;
+    padding: 12px 16px; border-radius: 8px; text-decoration:none; position:relative; z-index:2;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card .cta-btn:hover{ transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(226,162,59,0.5); }
+  .card .cta-btn svg{ width:13px; height:13px; }
+  .card:hover{ box-shadow: var(--shadow-soft); }
+  .platform-note{ font-size:0.82rem; color: var(--ink-soft); margin-top: 18px; }
+
+  /* ============================== NTA NEWS ============================== */
+  .news{ background: var(--board); color: var(--chalk); }
+  .news .section-head p{ color: var(--chalk-dim); }
+  .news .section-head .eyebrow{ color: var(--amber); }
+  .news-list{ display:flex; flex-direction:column; gap:12px; }
+  .news-card{
+    background: var(--board-2); border: 1px solid var(--board-3); border-left: 3px solid var(--amber);
+    border-radius: 10px; padding: 16px 18px; display:flex; justify-content:space-between; gap: 16px;
+    flex-wrap:wrap; align-items:center;
+  }
+  .news-main{ display:flex; flex-direction:column; gap:4px; max-width: 70ch; }
+  .news-date{ font-family: var(--font-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color: var(--amber); }
+  .news-title{ font-weight:600; font-size:0.98rem; }
+  .news-summary{ font-size:0.85rem; color: var(--chalk-dim); }
+  .news-card a.news-link{
+    font-family: var(--font-mono); font-size:0.78rem; color: var(--chalk); text-decoration:none;
+    border: 1px solid var(--board-3); padding: 8px 14px; border-radius:999px; white-space:nowrap;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .news-card a.news-link:hover{ border-color: var(--amber); color: var(--amber); }
+  .view-all{
+    display:inline-flex; align-items:center; gap:6px; margin-top: 22px; font-family: var(--font-mono);
+    font-size:0.85rem; color: var(--amber); text-decoration:none;
+  }
+  .view-all:hover{ text-decoration:underline; }
+
+  /* ============================== QUIZ ============================== */
+  .quiz-panel{
+    background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 30px; max-width: 640px; margin: 0 auto; box-shadow: var(--shadow-soft);
+  }
+  .quiz-select-group{ display:flex; flex-direction:column; gap:24px; }
+  .quiz-label{ font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color: var(--ink-soft); margin-bottom:10px; }
+  .choice-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .choice-btn{
+    padding:10px 18px; border-radius:999px; border:1px solid var(--line); background:var(--paper);
+    font-family:var(--font-mono); font-size:0.85rem; cursor:pointer; transition: all .15s ease; color: var(--ink);
+  }
+  .choice-btn:hover{ border-color:var(--amber); }
+  .choice-btn.active{ background:var(--board); color:var(--chalk); border-color:var(--board); }
+
+  .quiz-progress{ font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-soft); display:flex; justify-content:space-between; margin-bottom:16px; text-transform:uppercase; letter-spacing:0.04em; }
+  .quiz-question{ font-family:var(--font-display); font-weight:600; font-size:1.15rem; margin-bottom:22px; line-height:1.4; }
+  .option-row{
+    display:flex; align-items:center; gap:12px; padding:13px 14px; border:1px solid var(--line);
+    border-radius:10px; margin-bottom:10px; cursor:pointer; transition: border-color .15s ease, background .15s ease;
+    background: var(--paper);
+  }
+  .option-row:hover:not(.disabled){ border-color:var(--amber); }
+  .option-bubble{
+    width:28px; height:28px; border-radius:50%; border:2px solid var(--ink-soft); display:flex;
+    align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:600; font-size:0.8rem;
+    flex-shrink:0; color:var(--ink-soft); transition: all .15s ease;
+  }
+  .option-text{ font-size:0.95rem; }
+  .option-row.correct{ border-color:var(--success); background: rgba(76,154,106,0.1); }
+  .option-row.correct .option-bubble{ background:var(--success); border-color:var(--success); color:#fff; }
+  .option-row.incorrect{ border-color:var(--coral); background: rgba(217,85,62,0.1); }
+  .option-row.incorrect .option-bubble{ background:var(--coral); border-color:var(--coral); color:#fff; }
+  .option-row.disabled{ cursor:default; }
+  .quiz-explanation{
+    margin-top:18px; padding:14px 16px; background: var(--paper); border-left:3px solid var(--amber);
+    border-radius:8px; font-size:0.9rem; color: var(--ink-soft); display:none;
+  }
+  .quiz-explanation.visible{ display:block; }
+  .quiz-actions{ margin-top:22px; display:flex; justify-content:flex-end; }
+
+  .summary-score{ font-family:var(--font-mono); font-size:2.6rem; font-weight:600; text-align:center; margin-bottom:4px; }
+  .summary-sub{ text-align:center; color:var(--ink-soft); margin-bottom:26px; }
+  .breakdown-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:26px; }
+  .breakdown-cell{ background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px; text-align:center; }
+  .breakdown-cell .lvl{ font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px; letter-spacing:0.05em; }
+  .breakdown-cell .val{ font-family:var(--font-display); font-weight:700; font-size:1.25rem; }
+  #retakeBtn{ display:block; margin: 0 auto; }
+
+  /* ============================== FOOTER ============================== */
+  footer{ background: var(--board); color: var(--chalk-dim); border-top: 1px solid var(--board-3); padding: 40px 0 30px; font-size: 0.85rem; }
+  footer .wrap{ display:flex; flex-direction:column; gap: 14px; }
+  footer p{ margin:0; max-width: 70ch; }
+  footer .foot-links{ display:flex; gap:18px; flex-wrap:wrap; margin-top: 6px; }
+  footer .foot-links a{ color: var(--amber); text-decoration:none; font-family: var(--font-mono); font-size:0.8rem; }
+  footer .foot-links a:hover{ text-decoration:underline; }
+
+  /* ============================== CHATBOT WIDGET ============================== */
+  .chat-fab{
+    position: fixed; bottom: 24px; right: 24px; z-index: 60; width: 58px; height:58px; border-radius: 50%;
+    border:none; cursor:pointer; background: var(--amber); color: var(--board); display:flex;
+    align-items:center; justify-content:center; box-shadow: 0 12px 28px -8px rgba(226,162,59,0.6);
+    transition: transform .2s ease;
+  }
+  .chat-fab:hover{ transform: scale(1.06); }
+  .chat-fab svg{ width:26px; height:26px; }
+
+  .chat-panel{
+    position: fixed; bottom: 96px; right: 24px; z-index: 60; width: 360px; max-width: calc(100vw - 32px);
+    height: 480px; max-height: calc(100vh - 140px); background: var(--paper); border-radius: 16px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.4); display:flex; flex-direction:column; overflow:hidden;
+    border: 1px solid var(--line); transform: translateY(16px); opacity:0; pointer-events:none;
+    transition: transform .22s ease, opacity .22s ease;
+  }
+  .chat-panel.open{ transform: translateY(0); opacity:1; pointer-events:auto; }
+  .chat-head{ background: var(--board); color: var(--chalk); padding: 16px 18px; display:flex; justify-content:space-between; align-items:center; }
+  .chat-head h4{ font-family: var(--font-display); font-size:0.95rem; margin:0; }
+  .chat-head span{ font-size:0.72rem; color: var(--chalk-dim); display:block; margin-top:2px; }
+  .chat-close{ background:none; border:none; color: var(--chalk); font-size:1.3rem; cursor:pointer; line-height:1; }
+  .chat-body{ flex:1; overflow-y:auto; padding: 16px; display:flex; flex-direction:column; gap:10px; }
+  .msg{ max-width: 82%; padding: 10px 13px; border-radius: 12px; font-size: 0.88rem; line-height:1.45; }
+  .msg.bot{ align-self:flex-start; background: var(--paper-2); border: 1px solid var(--line); border-bottom-left-radius: 3px; }
+  .msg.user{ align-self:flex-end; background: var(--board); color: var(--chalk); border-bottom-right-radius: 3px; }
+  .msg.error{ align-self:flex-start; background: rgba(217,85,62,0.1); border: 1px solid var(--coral); color: var(--coral); border-bottom-left-radius: 3px; }
+  .msg.loading{ display:flex; gap:4px; align-items:center; }
+  .dot{ width:6px; height:6px; border-radius:50%; background: var(--ink-soft); animation: blink 1.2s infinite ease-in-out; }
+  .dot:nth-child(2){ animation-delay:.2s; } .dot:nth-child(3){ animation-delay:.4s; }
+  @keyframes blink{ 0%,80%,100%{ opacity:.25; } 40%{ opacity:1; } }
+  .chat-input-row{ display:flex; border-top:1px solid var(--line); padding: 10px; gap:8px; background: var(--paper); }
+  .chat-input-row input{ flex:1; border:1px solid var(--line); border-radius: 999px; padding: 10px 16px; font-size:0.88rem; font-family: var(--font-body); background: var(--paper-2); }
+  .chat-input-row input:focus{ border-color: var(--amber); }
+  .chat-input-row button{ background: var(--amber); border:none; border-radius: 999px; width: 40px; height:40px; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; }
+  .chat-input-row button svg{ width:18px; height:18px; color: var(--board); }
+
+  .fade-in{ opacity:0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .fade-in.visible{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<!-- ============================== NAVBAR ============================== -->
+<header class="site">
+  <nav class="nav">
+    <a href="#home" class="logo">NEET Hub
+      <svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 C 20 2, 40 8, 60 4 S 90 2, 98 5" stroke="#e2a23b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#platforms">Platforms</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#" id="navChat">Chat</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero chalk-texture" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Directory · Not a coaching institute</span>
+      <h1>Your <span class="underline-wrap">NEET Prep
+        <svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M2 8 C 40 2, 80 12, 120 6 S 180 2, 198 8" stroke="#e2a23b" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </span>, All in One Place</h1>
+      <p class="sub">A curated, no-nonsense directory of official NEET batch pages, the latest NTA announcements, and a quick practice quiz — organized in one tab, so you spend less time searching and more time revising.</p>
+      <p class="disclaimer">Not affiliated with any coaching institute. All links redirect to official third-party websites.</p>
+      <div class="hero-ctas">
+        <a href="#platforms" class="btn btn-primary">Browse platforms</a>
+        <a href="#" class="btn btn-ghost" id="heroChat">Ask the AI guide</a>
+      </div>
+    </div>
+
+    <div class="hall-ticket fade-in">
+      <div class="stub-top">
+        <span class="label">Admit Card · Ref</span>
+        <span class="value">NEET-UG</span>
+      </div>
+      <div class="perforation"></div>
+      <div class="stub-body">
+        <div class="title">Countdown to Exam Day</div>
+        <div class="note" id="countdownNote">Loading exam date…</div>
+        <div class="countdown" id="countdown">
+          <div class="cell"><span class="num" id="cdDays">--</span><span class="unit">Days</span></div>
+          <div class="cell"><span class="num" id="cdHours">--</span><span class="unit">Hrs</span></div>
+          <div class="cell"><span class="num" id="cdMins">--</span><span class="unit">Min</span></div>
+          <div class="cell"><span class="num" id="cdSecs">--</span><span class="unit">Sec</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABOUT STRIP ============================== -->
+<section class="about-strip" id="about">
+  <div class="wrap">
+    <h3>What NEET Hub is (and isn't)</h3>
+    <p>NEET Hub is a link directory. We don't host, mirror, or reproduce any coaching institute's videos, notes, or study material — every card here simply opens that platform's official NEET batch page in a new tab. Browse platforms, check the latest NTA news, or test yourself with the practice quiz below.</p>
+  </div>
+</section>
+
+<!-- ============================== PLATFORM CARDS ============================== -->
+<section id="platforms">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow mono">Official NEET batches</span>
+      <h2>Pick a platform, we'll open its NEET batch page</h2>
+      <p>Each button links straight to that platform's official NEET-specific page — not just its homepage. Nothing here is embedded or reproduced.</p>
+    </div>
+    <div class="platform-grid" id="platformGrid"></div>
+    <p class="platform-note">Only the "View NEET Batches" button navigates anywhere — hovering or tapping the rest of a card never opens a new tab.</p>
+  </div>
+</section>
+
+<!-- ============================== NTA NEWS ============================== -->
+<section class="news" id="news">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow mono">Official updates</span>
+      <h2>Latest NTA &amp; NEET News</h2>
+      <p>Exam date changes, application deadlines, results, and counselling updates — gathered here for convenience. Always confirm against the official NTA portal.</p>
+    </div>
+    <div class="news-list" id="newsList"></div>
+    <a class="view-all" href="https://neet.nta.nic.in" target="_blank" rel="noopener noreferrer">View All on NTA Website
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============================== QUIZ ============================== -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow mono">Self-assessment</span>
+      <h2>NEET Practice Quiz</h2>
+      <p>Pick a subject and a difficulty, or let Adaptive Mode adjust the difficulty as you answer. This is placeholder sample data — see the code comments to expand the question bank.</p>
+    </div>
+    <div class="quiz-panel" id="quizPanel"></div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <div class="wrap">
+    <p>This is an independent student resource. All trademarks and platform names belong to their respective owners. We are not affiliated with any listed institute.</p>
+    <div class="foot-links">
+      <a href="mailto:feedback@example.com">Send feedback</a>
+      <a href="#home">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================== CHATBOT WIDGET ============================== -->
+<button class="chat-fab" id="chatFab" aria-label="Open NEET AI guide">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div>
+      <h4>NEET AI Guide</h4>
+      <span>General guidance · always verify dates &amp; fees officially</span>
+    </div>
+    <button class="chat-close" id="chatClose" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">Hi! I can help with NEET exam pattern, syllabus, and study strategy questions. For fees or exact dates, I'll always point you to the official platform or NTA site. What's on your mind?</div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Ask about syllabus, exam pattern, tips…" aria-label="Chat message">
+    <button id="chatSend" aria-label="Send message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   1) PLATFORM DATA
+   TODO: verify/update each neetUrl to the exact current NEET batch
+   page — these platforms restructure their URLs over time, so the
+   ones below may drift out of date.
+   ================================================================ */
+const platforms = [
+  { name: "Allen", tagline: "NEET & JEE coaching with a nationwide test-series network.", neetUrl: "https://www.allen.ac.in/neet", color: "#2D4159" },
+  { name: "Aakash", tagline: "Long-running NEET & JEE institute with in-center and digital batches.", neetUrl: "https://www.aakash.ac.in/neet", color: "#c5851f" },
+  { name: "PW (Physics Wallah)", tagline: "Affordable, large-scale online coaching for NEET aspirants.", neetUrl: "https://www.pw.live/neet", color: "#4C9A6A" },
+  { name: "Career Will", tagline: "NEET Biology & full-batch online coaching.", neetUrl: "https://www.careerwill.com/neet", color: "#8a5fd6" },
+  { name: "Book Publications", tagline: "Disha, MTG, Arihant & more — reference books and practice sets.", neetUrl: "#", color: "#d9553e" }
+];
+
+/* ================================================================
+   2) NTA NEWS DATA
+   TODO: replace with real entries from https://neet.nta.nic.in —
+   the entries below are placeholder/sample content only.
+   ================================================================ */
+const ntaNews = [
+  { title: "Provisional answer key objection window announced", summary: "NTA opened a short window for candidates to raise objections on the provisional NEET-UG answer key.", date: "2026-07-22", url: "https://neet.nta.nic.in" },
+  { title: "Exam city intimation slips released", summary: "Candidates can now download their exam city slip from the official portal.", date: "2026-07-18", url: "https://neet.nta.nic.in" },
+  { title: "Correction window reopened for application form", summary: "A short correction window was reopened for candidates to fix errors in their submitted form.", date: "2026-07-12", url: "https://neet.nta.nic.in" },
+  { title: "Counselling schedule for state quota seats updated", summary: "State counselling authorities released revised seat allotment timelines.", date: "2026-07-05", url: "https://neet.nta.nic.in" },
+  { title: "Admit card release date confirmed", summary: "NTA confirmed the date for admit card download ahead of the exam.", date: "2026-06-28", url: "https://neet.nta.nic.in" },
+  { title: "Information bulletin updated with eligibility clarifications", summary: "A revised bulletin clarified eligibility criteria for a few reserved categories.", date: "2026-06-20", url: "https://neet.nta.nic.in" }
+];
+
+// TODO (exam date): update this every year to the official NEET-UG exam date.
+const EXAM_DATE = new Date("2027-05-02T09:00:00");
+
+/* ================================================================
+   3) QUIZ QUESTION BANK
+   TODO: this is placeholder/sample data. Expand each bucket with
+   more real NEET-style questions, or swap pickQuestion() below to
+   fetch from a backend/database instead of this in-memory object.
+   Structure: quizBank[subject][difficulty] = [{question, options,
+   correctIndex, explanation}, ...]
+   ================================================================ */
+const quizBank = {
+  physics: {
+    easy: [
+      { question: "What is the SI unit of force?", options: ["Newton", "Joule", "Pascal", "Watt"], correctIndex: 0, explanation: "Force = mass × acceleration, measured in newtons (N)." },
+      { question: "Which of these quantities is a scalar?", options: ["Velocity", "Displacement", "Speed", "Acceleration"], correctIndex: 2, explanation: "Speed has magnitude only, with no direction." },
+      { question: "The acceleration due to gravity near Earth's surface is approximately:", options: ["9.8 m/s²", "6.8 m/s²", "3.8 m/s²", "12.8 m/s²"], correctIndex: 0, explanation: "Standard gravity is about 9.8 m/s² near Earth's surface." },
+      { question: "The SI unit of electric current is the:", options: ["Volt", "Ampere", "Ohm", "Coulomb"], correctIndex: 1, explanation: "Current is measured in amperes (A)." },
+      { question: "Which of the following is a vector quantity?", options: ["Mass", "Time", "Displacement", "Temperature"], correctIndex: 2, explanation: "Displacement has both magnitude and direction." }
+    ],
+    medium: [
+      { question: "A body moving with uniform velocity has:", options: ["Zero acceleration", "Constant non-zero acceleration", "Increasing acceleration", "Decreasing velocity"], correctIndex: 0, explanation: "Uniform velocity means no change in speed or direction, so acceleration is zero." },
+      { question: "Ohm's law relates which three quantities?", options: ["Voltage, current, resistance", "Voltage, current, power", "Current, resistance, power", "Voltage, resistance, power"], correctIndex: 0, explanation: "Ohm's law states V = IR." },
+      { question: "The work done by a force is zero when:", options: ["The force is perpendicular to displacement", "The force is parallel to displacement", "The force opposes displacement", "The force equals mass times acceleration"], correctIndex: 0, explanation: "Work = F·d·cos(θ); at 90°, cos(θ) = 0." },
+      { question: "Which type of lens is used to correct short-sightedness (myopia)?", options: ["Convex lens", "Concave lens", "Cylindrical lens", "Bifocal lens"], correctIndex: 1, explanation: "A concave (diverging) lens shifts the focal point back onto the retina." },
+      { question: "According to Newton's third law, action-reaction forces act:", options: ["On the same body", "In pairs on different bodies", "Only during collisions", "Only for equal masses"], correctIndex: 1, explanation: "Every action force on one body has an equal, opposite reaction on another body." }
+    ],
+    hard: [
+      { question: "The dimensional formula of Planck's constant matches that of:", options: ["Energy", "Power", "Angular momentum", "Force"], correctIndex: 2, explanation: "Planck's constant has units of J·s, the same dimensions as angular momentum." },
+      { question: "In a series LCR circuit at resonance, the impedance is:", options: ["Maximum, equal to R", "Minimum, equal to R", "Zero", "Infinite"], correctIndex: 1, explanation: "At resonance, inductive and capacitive reactance cancel, leaving impedance equal to R." },
+      { question: "The de Broglie wavelength of a particle is inversely proportional to its:", options: ["Mass", "Velocity", "Momentum", "Charge"], correctIndex: 2, explanation: "λ = h / p, so wavelength is inversely proportional to momentum." },
+      { question: "Escape velocity from Earth's surface does NOT depend on:", options: ["Mass of the escaping body", "Radius of Earth", "Mass of Earth", "Gravitational constant"], correctIndex: 0, explanation: "Escape velocity, v = √(2GM/R), is independent of the escaping body's own mass." },
+      { question: "In Young's double slit experiment, fringe width is directly proportional to:", options: ["Slit separation", "Wavelength of light", "Refractive index alone", "Slit width"], correctIndex: 1, explanation: "Fringe width β = λD/d, so it increases with wavelength." }
+    ]
+  },
+  chemistry: {
+    easy: [
+      { question: "The atomic number of an element represents its number of:", options: ["Neutrons", "Protons", "Nucleons", "Valence electrons only"], correctIndex: 1, explanation: "Atomic number = number of protons in the nucleus." },
+      { question: "Which of these is a noble gas?", options: ["Oxygen", "Nitrogen", "Neon", "Hydrogen"], correctIndex: 2, explanation: "Neon is a noble gas in Group 18." },
+      { question: "The pH of a neutral solution at 25°C is:", options: ["0", "7", "14", "1"], correctIndex: 1, explanation: "Pure water at 25°C has a pH of 7." },
+      { question: "Common salt is chemically known as:", options: ["Sodium bicarbonate", "Sodium chloride", "Sodium carbonate", "Sodium sulfate"], correctIndex: 1, explanation: "Table salt is sodium chloride, NaCl." },
+      { question: "Which subatomic particle carries no charge?", options: ["Proton", "Electron", "Neutron", "Positron"], correctIndex: 2, explanation: "Neutrons are electrically neutral." }
+    ],
+    medium: [
+      { question: "The number of moles in 44 g of CO₂ (molar mass 44 g/mol) is:", options: ["0.5", "1", "2", "4"], correctIndex: 1, explanation: "Moles = mass / molar mass = 44/44 = 1." },
+      { question: "The -OH functional group found in alcohols is called:", options: ["Aldehyde", "Ketone", "Hydroxyl", "Carboxyl"], correctIndex: 2, explanation: "-OH is the hydroxyl group, characteristic of alcohols." },
+      { question: "Which gas is typically evolved when a reactive metal reacts with a dilute acid?", options: ["Oxygen", "Hydrogen", "Carbon dioxide", "Nitrogen"], correctIndex: 1, explanation: "Metal + dilute acid → salt + hydrogen gas." },
+      { question: "A bond formed by complete transfer of electrons between atoms is called a/an:", options: ["Covalent bond", "Ionic bond", "Metallic bond", "Hydrogen bond"], correctIndex: 1, explanation: "Ionic bonds form via electron transfer, creating oppositely charged ions." },
+      { question: "Compounds with the same molecular formula but different structures are called:", options: ["Allotropes", "Isomers", "Isotopes", "Polymers"], correctIndex: 1, explanation: "This is the definition of structural/positional isomerism." }
+    ],
+    hard: [
+      { question: "Which of these has the highest first ionization energy?", options: ["Sodium", "Magnesium", "Aluminium", "Argon"], correctIndex: 3, explanation: "Noble gases like argon have a full outer shell, giving them the highest ionization energy in their period." },
+      { question: "The hybridization of carbon in methane (CH₄) is:", options: ["sp", "sp²", "sp³", "sp³d"], correctIndex: 2, explanation: "Methane's carbon forms four equivalent bonds using sp³ hybrid orbitals." },
+      { question: "Markovnikov's rule for HBr addition to an unsymmetrical alkene applies:", options: ["In the presence of peroxide", "In the absence of peroxide", "Only with Br₂ in CCl₄", "Only during ozonolysis"], correctIndex: 1, explanation: "Without peroxide, HBr follows Markovnikov addition; with peroxide, the anti-Markovnikov (Kharasch) pathway takes over." },
+      { question: "The oxidation state of manganese in KMnO₄ is:", options: ["+5", "+6", "+7", "+4"], correctIndex: 2, explanation: "K is +1, O is -2 (×4 = -8); balancing gives Mn = +7." },
+      { question: "Which quantum number determines the shape of an atomic orbital?", options: ["Principal", "Azimuthal", "Magnetic", "Spin"], correctIndex: 1, explanation: "The azimuthal (angular momentum) quantum number, l, determines orbital shape (s, p, d, f)." }
+    ]
+  },
+  biology: {
+    easy: [
+      { question: "The powerhouse of the cell is the:", options: ["Nucleus", "Ribosome", "Mitochondria", "Golgi apparatus"], correctIndex: 2, explanation: "Mitochondria generate ATP through cellular respiration." },
+      { question: "Which blood cells mainly help in clotting?", options: ["RBCs", "WBCs", "Platelets", "Plasma cells"], correctIndex: 2, explanation: "Platelets form clots to stop bleeding." },
+      { question: "Photosynthesis mainly occurs in which part of a plant cell?", options: ["Mitochondria", "Chloroplast", "Nucleus", "Vacuole"], correctIndex: 1, explanation: "Chloroplasts contain chlorophyll, which captures light energy for photosynthesis." },
+      { question: "The basic unit of heredity is called a/an:", options: ["Chromosome", "Gene", "Protein", "Nucleotide"], correctIndex: 1, explanation: "Genes are the units of heredity passed from parents to offspring." },
+      { question: "Which organ pumps blood throughout the human body?", options: ["Lungs", "Liver", "Heart", "Kidney"], correctIndex: 2, explanation: "The heart is the muscular pump that circulates blood." }
+    ],
+    medium: [
+      { question: "DNA replication is called 'semi-conservative' because:", options: ["An entirely new DNA molecule forms", "Each daughter molecule has one old and one new strand", "Both strands are always old", "RNA permanently replaces DNA"], correctIndex: 1, explanation: "Each new DNA double helix retains one original (parental) strand and one newly synthesized strand." },
+      { question: "Which hormone lowers blood sugar by promoting glucose uptake into cells?", options: ["Glucagon", "Insulin", "Thyroxine", "Adrenaline"], correctIndex: 1, explanation: "Insulin, from the pancreas, promotes glucose uptake and storage." },
+      { question: "In humans, fertilization normally occurs in the:", options: ["Uterus", "Ovary", "Fallopian tube", "Cervix"], correctIndex: 2, explanation: "Sperm typically meets the egg in the fallopian tube (oviduct)." },
+      { question: "Which of the following is a vector-borne disease?", options: ["Diabetes", "Malaria", "Asthma", "Arthritis"], correctIndex: 1, explanation: "Malaria is transmitted by the female Anopheles mosquito." },
+      { question: "Gas exchange in human lungs occurs primarily in the:", options: ["Bronchi", "Trachea", "Alveoli", "Larynx"], correctIndex: 2, explanation: "Alveoli are the tiny air sacs where oxygen and carbon dioxide are exchanged." }
+    ],
+    hard: [
+      { question: "Which enzyme unwinds the DNA double helix during replication?", options: ["DNA polymerase", "DNA ligase", "Helicase", "Primase"], correctIndex: 2, explanation: "Helicase breaks hydrogen bonds between base pairs, unwinding the double helix." },
+      { question: "In a dihybrid cross between two heterozygous parents (RrYy × RrYy), the expected phenotypic ratio is:", options: ["3:1", "1:2:1", "9:3:3:1", "1:1:1:1"], correctIndex: 2, explanation: "Independent assortment of two gene pairs produces the classic 9:3:3:1 ratio." },
+      { question: "The Krebs cycle takes place in which part of the mitochondrion?", options: ["Outer membrane", "Inter-membrane space", "Matrix", "Cristae"], correctIndex: 2, explanation: "Krebs cycle enzymes are located in the mitochondrial matrix." },
+      { question: "Which best describes an operon in prokaryotic gene regulation?", options: ["A single gene with multiple promoters", "A cluster of genes under one shared promoter, regulated together", "A type of non-coding RNA", "A restriction enzyme"], correctIndex: 1, explanation: "An operon groups related genes under shared regulatory control, as in the lac operon." },
+      { question: "Which type of natural selection favors both extreme phenotypes over the intermediate one?", options: ["Directional selection", "Stabilizing selection", "Disruptive selection", "Sexual selection"], correctIndex: 2, explanation: "Disruptive selection favors both extremes of a trait, reducing the frequency of intermediates." }
+    ]
+  }
+};
+
+/* ================================================================
+   4) RENDER PLATFORM CARDS + 3D TILT
+   Only the inner button is clickable/navigable — the outer card div
+   has no href and no click handler, just the hover tilt effect.
+   ================================================================ */
+const platformGrid = document.getElementById('platformGrid');
+
+platforms.forEach(p => {
+  const card = document.createElement('div');
+  card.className = "card";
+  card.innerHTML = `
+    <div class="swatch" style="background:${p.color}">${p.name.charAt(0)}</div>
+    <h3>${p.name}</h3>
+    <p class="tagline">${p.tagline}</p>
+    <a class="cta-btn" href="${p.neetUrl}" target="_blank" rel="noopener noreferrer">View NEET Batches
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+  `;
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rotateY = ((x / rect.width) - 0.5) * 14;
+    const rotateX = ((y / rect.height) - 0.5) * -14;
+    card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03) translateZ(0)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) scale(1)';
+  });
+  platformGrid.appendChild(card);
+});
+
+/* ================================================================
+   5) RENDER NTA NEWS
+   ================================================================ */
+const newsList = document.getElementById('newsList');
+
+function formatDate(d){
+  return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+const sortedNews = [...ntaNews].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0, 6);
+sortedNews.forEach(n => {
+  const item = document.createElement('div');
+  item.className = 'news-card';
+  item.innerHTML = `
+    <div class="news-main">
+      <span class="news-date mono">${formatDate(n.date)}</span>
+      <span class="news-title">${n.title}</span>
+      <span class="news-summary">${n.summary}</span>
+    </div>
+    <a class="news-link" href="${n.url}" target="_blank" rel="noopener noreferrer">View →</a>
+  `;
+  newsList.appendChild(item);
+});
+
+/* ================================================================
+   6) COUNTDOWN
+   ================================================================ */
+const cdDays = document.getElementById('cdDays');
+const cdHours = document.getElementById('cdHours');
+const cdMins = document.getElementById('cdMins');
+const cdSecs = document.getElementById('cdSecs');
+const countdownNote = document.getElementById('countdownNote');
+
+function updateCountdown(){
+  const now = new Date();
+  const diff = EXAM_DATE - now;
+  if(diff <= 0){
+    countdownNote.textContent = "Exam date has passed — update EXAM_DATE in the code.";
+    cdDays.textContent = cdHours.textContent = cdMins.textContent = cdSecs.textContent = "00";
+    return;
+  }
+  const d = Math.floor(diff / (1000*60*60*24));
+  const h = Math.floor((diff / (1000*60*60)) % 24);
+  const m = Math.floor((diff / (1000*60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+  cdDays.textContent = String(d).padStart(2,'0');
+  cdHours.textContent = String(h).padStart(2,'0');
+  cdMins.textContent = String(m).padStart(2,'0');
+  cdSecs.textContent = String(s).padStart(2,'0');
+  countdownNote.textContent = "Placeholder date — confirm the official NEET-UG date on the NTA website.";
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ================================================================
+   7) NAV TOGGLE (mobile)
+   ================================================================ */
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', isOpen);
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ================================================================
+   8) SCROLL FADE-IN
+   ================================================================ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+/* ================================================================
+   9) ADAPTIVE QUIZ
+   ================================================================ */
+const quizPanel = document.getElementById('quizPanel');
+let quiz = null;
+
+function resetQuiz(){
+  quiz = {
+    subject: null,
+    mode: null,        // 'easy' | 'medium' | 'hard' | 'adaptive'
+    level: null,        // current difficulty being served
+    qIndex: 0,
+    total: 10,
+    score: 0,
+    currentQuestion: null,
+    history: [],         // { level, correct }
+    usedByLevel: { easy: new Set(), medium: new Set(), hard: new Set() }
+  };
+}
+
+function renderSelectScreen(){
+  quizPanel.innerHTML = `
+    <div class="quiz-select-group">
+      <div>
+        <div class="quiz-label mono">Choose a subject</div>
+        <div class="choice-row" id="subjectRow">
+          <button class="choice-btn" data-subject="physics" type="button">Physics</button>
+          <button class="choice-btn" data-subject="chemistry" type="button">Chemistry</button>
+          <button class="choice-btn" data-subject="biology" type="button">Biology</button>
+        </div>
+      </div>
+      <div>
+        <div class="quiz-label mono">Choose difficulty</div>
+        <div class="choice-row" id="modeRow">
+          <button class="choice-btn" data-mode="easy" type="button">Easy</button>
+          <button class="choice-btn" data-mode="medium" type="button">Medium</button>
+          <button class="choice-btn" data-mode="hard" type="button">Hard</button>
+          <button class="choice-btn" data-mode="adaptive" type="button">Adaptive Mode</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="startQuizBtn" disabled type="button">Start Quiz</button>
+    </div>
+  `;
+
+  const subjectRow = document.getElementById('subjectRow');
+  const modeRow = document.getElementById('modeRow');
+  const startBtn = document.getElementById('startQuizBtn');
+
+  function checkReady(){ startBtn.disabled = !(quiz.subject && quiz.mode); }
+
+  subjectRow.querySelectorAll('.choice-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      subjectRow.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      quiz.subject = btn.dataset.subject;
+      checkReady();
+    });
+  });
+
+  modeRow.querySelectorAll('.choice-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      modeRow.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      quiz.mode = btn.dataset.mode;
+      checkReady();
+    });
+  });
+
+  startBtn.addEventListener('click', beginQuiz);
+}
+
+function beginQuiz(){
+  quiz.qIndex = 0;
+  quiz.score = 0;
+  quiz.history = [];
+  quiz.usedByLevel = { easy: new Set(), medium: new Set(), hard: new Set() };
+  quiz.level = quiz.mode === 'adaptive' ? 'medium' : quiz.mode;
+  nextQuestionFlow();
+}
+
+function pickQuestion(subject, level){
+  const bank = quizBank[subject][level];
+  const used = quiz.usedByLevel[level];
+  let available = bank.map((_, i) => i).filter(i => !used.has(i));
+  if(available.length === 0){ used.clear(); available = bank.map((_, i) => i); }
+  const idx = available[Math.floor(Math.random() * available.length)];
+  used.add(idx);
+  return { ...bank[idx], level };
+}
+
+function nextQuestionFlow(){
+  if(quiz.qIndex >= quiz.total){ renderSummaryScreen(); return; }
+  quiz.currentQuestion = pickQuestion(quiz.subject, quiz.level);
+  renderQuestionScreen();
+}
+
+function renderQuestionScreen(){
+  const q = quiz.currentQuestion;
+  const letters = ['A', 'B', 'C', 'D'];
+  quizPanel.innerHTML = `
+    <div class="quiz-progress">
+      <span>Question ${quiz.qIndex + 1} of ${quiz.total}</span>
+      <span class="mono">${quiz.subject} · ${q.level}</span>
+    </div>
+    <div class="quiz-question">${q.question}</div>
+    <div id="optionsList">
+      ${q.options.map((opt, i) => `
+        <div class="option-row" data-index="${i}">
+          <div class="option-bubble">${letters[i]}</div>
+          <div class="option-text">${opt}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="quiz-explanation" id="quizExplanation"></div>
+    <div class="quiz-actions">
+      <button class="btn btn-primary" id="nextBtn" style="display:none;" type="button">${quiz.qIndex + 1 >= quiz.total ? 'See Results' : 'Next Question'}</button>
+    </div>
+  `;
+  document.querySelectorAll('#optionsList .option-row').forEach(row => {
+    row.addEventListener('click', () => selectAnswer(parseInt(row.dataset.index, 10)));
+  });
+}
+
+function selectAnswer(selectedIndex){
+  const q = quiz.currentQuestion;
+  const optionRows = document.querySelectorAll('#optionsList .option-row');
+  if(optionRows[0].classList.contains('disabled')) return; // already answered
+
+  const correct = selectedIndex === q.correctIndex;
+  if(correct) quiz.score++;
+  quiz.history.push({ level: q.level, correct });
+
+  optionRows.forEach((row, i) => {
+    row.classList.add('disabled');
+    if(i === q.correctIndex) row.classList.add('correct');
+    else if(i === selectedIndex) row.classList.add('incorrect');
+  });
+
+  const explanationEl = document.getElementById('quizExplanation');
+  explanationEl.textContent = (correct ? "Correct! " : "Not quite. ") + q.explanation;
+  explanationEl.classList.add('visible');
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.style.display = 'inline-flex';
+  nextBtn.onclick = () => {
+    quiz.qIndex++;
+    if(quiz.mode === 'adaptive'){
+      const levels = ['easy', 'medium', 'hard'];
+      let idx = levels.indexOf(quiz.level);
+      idx = correct ? Math.min(idx + 1, 2) : Math.max(idx - 1, 0);
+      quiz.level = levels[idx];
+    }
+    nextQuestionFlow();
+  };
+}
+
+function renderSummaryScreen(){
+  const accuracy = Math.round((quiz.score / quiz.total) * 100);
+  const levels = ['easy', 'medium', 'hard'];
+  const breakdown = levels.map(lvl => {
+    const attempted = quiz.history.filter(h => h.level === lvl);
+    const correctCount = attempted.filter(h => h.correct).length;
+    return { lvl, attempted: attempted.length, correct: correctCount };
+  });
+
+  quizPanel.innerHTML = `
+    <div class="summary-score">${quiz.score} / ${quiz.total}</div>
+    <div class="summary-sub">${accuracy}% accuracy · ${quiz.subject}</div>
+    <div class="breakdown-grid">
+      ${breakdown.map(b => `
+        <div class="breakdown-cell">
+          <div class="lvl mono">${b.lvl}</div>
+          <div class="val">${b.correct}/${b.attempted}</div>
+        </div>
+      `).join('')}
+    </div>
+    <button class="btn btn-primary" id="retakeBtn" type="button">Retake Quiz</button>
+  `;
+  document.getElementById('retakeBtn').addEventListener('click', () => {
+    resetQuiz();
+    renderSelectScreen();
+  });
+}
+
+resetQuiz();
+renderSelectScreen();
+
+/* ================================================================
+   10) CHATBOT WIDGET
+   The frontend NEVER talks to the AI provider directly — it only
+   ever calls this project's own /api/chat backend route, which is
+   the one place the API key lives (server-side only). See
+   api/chat.js and the README for setup.
+   ================================================================ */
+const chatFab = document.getElementById('chatFab');
+const chatPanel = document.getElementById('chatPanel');
+const chatClose = document.getElementById('chatClose');
+const chatBody = document.getElementById('chatBody');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+
+function openChat(){ chatPanel.classList.add('open'); chatInput.focus(); }
+function closeChat(){ chatPanel.classList.remove('open'); }
+
+chatFab.addEventListener('click', () => chatPanel.classList.contains('open') ? closeChat() : openChat());
+chatClose.addEventListener('click', closeChat);
+document.getElementById('heroChat').addEventListener('click', (e) => { e.preventDefault(); openChat(); });
+document.getElementById('navChat').addEventListener('click', (e) => { e.preventDefault(); openChat(); });
+
+function addMessage(text, sender){
+  const msg = document.createElement('div');
+  msg.className = `msg ${sender}`;
+  msg.textContent = text;
+  chatBody.appendChild(msg);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return msg;
+}
+
+function addLoadingMessage(){
+  const msg = document.createElement('div');
+  msg.className = 'msg bot loading';
+  msg.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+  chatBody.appendChild(msg);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return msg;
+}
+
+// This only ever calls OUR backend proxy — never the AI provider directly.
+async function sendToAI(message){
+  const response = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message })
+  });
+  const data = await response.json();
+  if(!response.ok){
+    throw new Error(data.error || "The AI guide couldn't respond right now.");
+  }
+  return data.reply;
+}
+
+async function handleSend(){
+  const text = chatInput.value.trim();
+  if(!text) return;
+  addMessage(text, 'user');
+  chatInput.value = '';
+  const loadingEl = addLoadingMessage();
+  try{
+    const reply = await sendToAI(text);
+    loadingEl.remove();
+    addMessage(reply, 'bot');
+  }catch(err){
+    loadingEl.remove();
+    addMessage(err.message, 'error');
+  }
+}
+
+chatSend.addEventListener('click', handleSend);
+chatInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') handleSend(); });
+</script>
+</body>
+</html>
