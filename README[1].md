@@ -22,7 +22,7 @@ neet-hub/
 1. Copy the example file: `cp .env.example .env`
 2. Open `.env` and replace the placeholder with your real key:
    ```
-   GOOGLE_API_KEY=your_real_key_here
+   GOOGLE_API_KEY= AQ.Ab8RN6J4oSRZrFBVTCgfYfok99676JbGCQvYZOPb1XHRx44nwA
    ```
 3. `.env` is already in `.gitignore`, so it won't get committed.
 4. Install the Vercel CLI if you don't have it: `npm i -g vercel`
